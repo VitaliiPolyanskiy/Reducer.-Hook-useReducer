@@ -1,5 +1,5 @@
 import { Club } from './types';
-const KEY = 'football-clubs';
+const KEY = 'clubs';
 
 export const saveClubs = (clubs: Club[]) =>
   localStorage.setItem(KEY, JSON.stringify(clubs));

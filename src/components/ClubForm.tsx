@@ -12,12 +12,12 @@ export function ClubForm({ onAdd }: { onAdd: (club: Club) => void }) {
 
   return (
     <div className="card">
-      <input placeholder="Название" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-      <input placeholder="Город" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} />
-      <input placeholder="Страна" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })} />
-      <input type="number" placeholder="Год основания" value={form.founded}
+      <input placeholder="Назва" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+      <input placeholder="Місто" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} />
+      <input placeholder="Країна" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })} />
+      <input type="number" placeholder="Рік заснування" value={form.founded}
         onChange={e => setForm({ ...form, founded: e.target.value })} />
-      <button onClick={submit}>Добавить</button>
+      <button onClick={submit}>Додати</button>
     </div>
   )
 }

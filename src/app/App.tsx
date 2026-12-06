@@ -7,45 +7,45 @@ import { ClubList } from '../components/ClubList';
 
 export default function App() {
 
-  // useReducer — это React-хук для управления сложным состоянием 
+  // useReducer — це React-хук для керування складним станом
   // через reducer, альтернатива useState.
-  // dispatch — это функция, которая отправляет действие (action) 
-  // в reducer, чтобы изменить состояние.
-  // useReducer срабатывает один раз до первого рендеринга!
-  const [clubs, dispatch] = useReducer( 
+  // dispatch — це функція, яка надсилає дію (action)
+  // у reducer, щоб змінити стан.
+  // useReducer спрацьовує один раз до першого рендерингу!
+  const [clubs, dispatch] = useReducer(
     clubsReducer,
     [],
-    () => loadClubs() 
-);
- // В данном случае useEffect вызывается при каждом изменении хранилища
+    () => loadClubs()
+  );
+
+  // У цьому випадку useEffect викликається під час кожної зміни сховища
   useEffect(() => {
     saveClubs(clubs);
   }, [clubs]);
 
-
   return (
     <div className="app">
-      <h1>⚽ Футбольные клубы</h1>
+      <h1>⚽ Футбольні клуби</h1>
       <ClubForm onAdd={club => {
         dispatch({ type: 'ADD_CLUB', payload: club });
-        Swal.fire('Добавлено', 'Клуб добавлен', 'success');
+        Swal.fire('Додано', 'Клуб додано', 'success');
       }} />
       <ClubList
         clubs={clubs}
         onUpdate={club => {
           dispatch({ type: 'UPDATE_CLUB', payload: club });
-          Swal.fire('Обновлено', 'Клуб обновлён', 'success');
+          Swal.fire('Оновлено', 'Клуб оновлено', 'success');
         }}
         onDelete={id => {
           Swal.fire({
-            title: 'Удалить клуб?',
+            title: 'Видалити клуб?',
             showCancelButton: true,
-            confirmButtonText: 'Да',
-            cancelButtonText: 'Отмена'
+            confirmButtonText: 'Так',
+            cancelButtonText: 'Скасувати'
           }).then(r => {
             if (r.isConfirmed) {
               dispatch({ type: 'DELETE_CLUB', payload: id });
-              Swal.fire('Удалено', 'Клуб удалён', 'success');
+              Swal.fire('Видалено', 'Клуб видалено', 'success');
             }
           });
         }}
